@@ -56,7 +56,8 @@ body.panel{min-height:100vh;display:flex;flex-direction:column}
 .pie-panel{padding-block:22px;font-size:.88rem}
 .pie-panel p{color:var(--night-muted)}
 .pie-panel p+p{margin-top:4px}
-.panel-main,.tabla-caja{min-width:0;max-width:100%}
+.panel-main{min-width:0}
+.tabla-caja{min-width:0;max-width:100%}
 @media (max-width:720px){
   .panel .bar{flex-wrap:wrap}
   .panel-nav{margin-left:0;width:100%}

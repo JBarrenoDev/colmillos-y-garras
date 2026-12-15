@@ -16,9 +16,10 @@ try {
 
 if (esDemo) {
   document.body.classList.add('modo-demo');
-  const aviso = document.createElement('a');
+  const aviso = document.createElement('div');
   aviso.className = 'demo-cinta';
-  aviso.href = 'admin/';
-  aviso.innerHTML = '<b>Demo de portfolio</b><span>Entra al panel y edita el blog: los cambios salen aquí al momento →</span>';
+  aviso.innerHTML = `<b>Demo de portfolio</b>
+    <a href="admin/">Entra al panel y edita el blog: los cambios salen aquí al momento →</a>
+    <a class="demo-real" href="https://colmillosygarras.github.io/" target="_blank" rel="noopener">Ver la web real</a>`;
   document.body.prepend(aviso);
 }

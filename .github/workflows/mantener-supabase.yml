@@ -1,0 +1,28 @@
+# Supabase pausa los proyectos gratis tras 7 días sin actividad.
+# Esta tarea hace una consulta pequeña una vez al día para que nunca se pause.
+# Necesita dos variables del repositorio (Settings → Secrets and variables → Actions → Variables):
+#   SUPABASE_URL       p. ej. https://abcdefghijkl.supabase.co
+#   SUPABASE_ANON_KEY  la anon key (es pública, la misma que va en js/config.js)
+name: Mantener Supabase despierto
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # todos los días a las 06:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    if: ${{ vars.SUPABASE_URL != '' }}
+    steps:
+      - name: Consultar una entrada
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          curl --fail --silent --show-error \
+            "$SUPABASE_URL/rest/v1/entradas?select=id&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY"

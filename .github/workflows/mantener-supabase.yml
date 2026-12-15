@@ -2,7 +2,7 @@
 # Esta tarea hace una consulta pequeña una vez al día para que nunca se pause.
 # Necesita dos variables del repositorio (Settings → Secrets and variables → Actions → Variables):
 #   SUPABASE_URL       p. ej. https://abcdefghijkl.supabase.co
-#   SUPABASE_ANON_KEY  la anon key (es pública, la misma que va en js/config.js)
+#   SUPABASE_ANON_KEY  la clave pública (publishable o anon), la misma que va en js/config.js
 name: Mantener Supabase despierto
 
 on:
@@ -24,5 +24,4 @@ jobs:
         run: |
           curl --fail --silent --show-error \
             "$SUPABASE_URL/rest/v1/entradas?select=id&limit=1" \
-            -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY"
+            -H "apikey: $SUPABASE_ANON_KEY"

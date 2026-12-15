@@ -12,7 +12,7 @@
 export const CONFIG = {
   modo: 'supabase',
   supabaseUrl: 'https://iqftdjrnrkisizvpkyun.supabase.co',
-  supabaseAnonKey: '',  // clave pública: "Publishable key" (sb_publishable_...) o la antigua "anon". NUNCA la secret/service_role
+  supabaseAnonKey: 'sb_publishable_xMmLaD9RhRpH8Cgl-nfQrw_cuQtMjSF',  // clave pública: "Publishable key" (sb_publishable_...) o la antigua "anon". NUNCA la secret/service_role
   bucket: 'blog',       // bucket de Storage para las fotos del blog
   telefonoWhatsapp: '34616891329',
   minutosInactividad: 30,

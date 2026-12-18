@@ -1,5 +1,7 @@
 # Colmillos y Garras · Peluquería canina en Valdemorillo
 
+**▶ [Prueba la demo](https://jbarrenodev.github.io/proyectos/colmillos-y-garras/)**: entra al panel sin contraseña y edita el blog tú mismo.
+
 Web de **Colmillos y Garras** con un **blog que la propia peluquería edita** desde un panel privado, sin tocar código.
 
 - **Web pública**: HTML, CSS y JavaScript sin frameworks, publicada gratis en **GitHub Pages**.
